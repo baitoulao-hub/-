@@ -32,9 +32,10 @@ on:
     # 📝 GitHub Actions uses UTC: Beijing time = UTC + 8
     #
     # 示例 / Examples:
-    #   "0 11,23 * * *"  → 北京时间 07:00 和 19:00 各推送一次 / Beijing 07:00 & 19:00
+    #   "23 11,23 * * *" → 目标北京 07:23 / 19:23；分钟错开整点，避开 GitHub 整点队列积压
+    #   ⚠️ GitHub 整点（:00）任务最拥挤，免费额度常被延迟数小时 / Avoid :00 — peak queue congestion
     #
-    - cron: "0 11,23 * * *"
+    - cron: "23 11,23 * * *"
 
   workflow_dispatch:
 
